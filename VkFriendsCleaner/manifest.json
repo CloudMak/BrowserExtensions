@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "VK Friends Cleaner",
+  "version": "1.22",
+  "description": "Удаляет друзей ВК по файлу выгрузки friends.getRecent",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "declarativeNetRequest",
+    "power",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://vk.com/*",
+    "https://vk.ru/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vk.com/*",
+        "https://vk.ru/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://vk.com/*",
+        "https://vk.ru/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

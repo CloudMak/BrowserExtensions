@@ -16,6 +16,27 @@ const TGAI_DEFAULTS = {
     "Keanu Reeves",
     "Jason Statham"
   ].join("\n"),
+  // One per line: "Name — description"
+  tones: `Twitter Style — Коротко, дерзко, остроумно, с панчлайном
+Corporate Bullshit — Максимум корпоративного жаргона, минимум конкретики
+Alpha / Dominant — Уверенно, директивно, без оправданий
+Diplomatic — Вежливо, обходительно, без прямых отказов
+Passive Aggressive — Внешне вежливо, но с неприятным подтекстом
+Sarcastic — Ирония, насмешки, язвительные замечания
+Intellectual Snob — Сложные конструкции, демонстрация интеллектуального превосходства
+Philosophical — Глубокомысленно, абстрактно, с философскими обобщениями
+Flirty — Игриво, с намёками и лёгкой провокацией
+Mysterious — Загадочно, недосказанно, интригующе
+Comedian — Шутки, неожиданные сравнения, абсурд
+Manipulative — Давление через эмоции, вину или социальные ожидания
+Lawyer — Юридически аккуратно, с оговорками и уточнениями
+Politician — Много слов, уход от прямого ответа
+Motivational Guru — Пафосно, вдохновляюще, с громкими заявлениями
+Gen Z / Brainrot — Мемы, сленг, интернет культура
+Brutally Honest — Предельно прямо, без смягчений
+Aristocratic — Высокомерно, элегантно, сдержанно
+Absurdist — Нелепо, сюрреалистично, неожиданно
+Minimalist — Максимум смысла при минимуме слов`,
   prompts: {
     hello: "Write an opening message to say hello. It must NOT be generic ('Hi, how are you' is forbidden). Hook the person with something light, curious or playful that makes them want to reply.",
     ask: "Write a message that asks the person an interesting, open question that is easy and pleasant to answer and keeps the conversation going.",
@@ -36,4 +57,12 @@ function tgaiMerge(stored) {
     if (v && !(TGAI_LEGACY_PROMPTS[k] || []).includes(v)) prompts[k] = v;
   }
   return { ...TGAI_DEFAULTS, ...stored, prompts };
+}
+
+// "Name — description" lines -> [{name, desc}]
+function tgaiParseTones(text) {
+  return (text || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+    const [name, ...rest] = l.split(/\s+[—–-]\s+/);
+    return { name: name.trim(), desc: rest.join(" — ").trim() };
+  });
 }

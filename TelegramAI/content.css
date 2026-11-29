@@ -13,7 +13,12 @@
 .tgai-chip:hover { filter: brightness(.95); }
 .tgai-chip.tgai-active { background: var(--color-primary, #3390ec); color: #fff; }
 .tgai-icon { padding: 6px 8px; }
-.tgai-style { max-width: 150px; outline: none; appearance: auto; }
+.tgai-style, .tgai-tone { max-width: 150px; outline: none; appearance: auto; }
+.tgai-words { display: flex; align-items: center; gap: 4px; cursor: default; }
+.tgai-words input {
+  width: 44px; border: none; outline: none; background: transparent; color: inherit;
+  font: inherit; font-size: 13px; padding: 0;
+}
 .tgai-extra {
   flex: 1; min-width: 120px; padding: 6px 11px; border-radius: 16px; font-size: 13px; border: none; outline: none;
   background: var(--color-background, #fff); color: var(--color-text, #000); box-shadow: 0 1px 3px rgba(0,0,0,.18);

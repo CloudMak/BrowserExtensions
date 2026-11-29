@@ -7,8 +7,8 @@
     { id: "improve", label: "✏️ Improve" }
   ];
 
-  let bar, results, extra, styleSel, ctxBtn, lastMode = "hello";
-  let ui = { useContext: true, style: "" };
+  let bar, results, extra, styleSel, toneSel, wordsInp, ctxBtn, lastMode = "hello";
+  let ui = { useContext: true, style: "", tone: "", words: 0 };
   const recent = []; // earlier suggestions, to avoid repeats
 
   // ---------- Telegram DOM helpers ----------
@@ -54,7 +54,9 @@
     bar.innerHTML = `
       ${MODES.map(m => `<button type="button" class="tgai-chip" data-mode="${m.id}">${m.label}</button>`).join("")}
       <button type="button" class="tgai-chip tgai-toggle" data-act="ctx" title="Use previous messages as context"></button>
-      <select class="tgai-chip tgai-style" title="Write in the style of…"></select>
+      <select class="tgai-chip tgai-style" title="Write in the style of a person"></select>
+      <select class="tgai-chip tgai-tone" title="Tone of the message"></select>
+      <label class="tgai-chip tgai-words" title="Words per message (0 = any)">📏 <input type="number" min="0" max="300" step="1"></label>
       <input class="tgai-extra" placeholder="Extra instruction…">
       <button type="button" class="tgai-chip tgai-icon" data-act="settings" title="Settings">⚙️</button>`;
 
@@ -64,6 +66,8 @@
 
     extra = bar.querySelector(".tgai-extra");
     styleSel = bar.querySelector(".tgai-style");
+    toneSel = bar.querySelector(".tgai-tone");
+    wordsInp = bar.querySelector(".tgai-words input");
     ctxBtn = bar.querySelector(".tgai-toggle");
 
     for (const el of [bar, results]) {
@@ -74,17 +78,25 @@
     bar.querySelectorAll("button").forEach(b => b.addEventListener("mousedown", e => e.preventDefault()));
     extra.addEventListener("keydown", e => { if (e.key === "Enter") run(lastMode); });
     styleSel.addEventListener("change", () => { ui.style = styleSel.value; saveUi(); });
+    toneSel.addEventListener("change", () => { ui.tone = toneSel.value; saveUi(); });
+    wordsInp.addEventListener("change", () => { ui.words = Math.max(0, parseInt(wordsInp.value) || 0); wordsInp.value = ui.words || ""; saveUi(); });
+    wordsInp.addEventListener("keydown", e => { if (e.key === "Enter") run(lastMode); });
 
     ui = { ...ui, ...((await chrome.storage.local.get("ui")).ui || {}) };
-    await loadCharacters();
+    await loadLists();
+    wordsInp.value = ui.words || "";
+    wordsInp.placeholder = "any";
     renderCtx();
   }
 
-  async function loadCharacters() {
-    const chars = (await chrome.runtime.sendMessage({ type: "tgai-characters" })) || [];
+  async function loadLists() {
+    const { characters = [], tones = [] } = (await chrome.runtime.sendMessage({ type: "tgai-lists" })) || {};
     styleSel.innerHTML = `<option value="">🎭 My style</option>` +
-      chars.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-    styleSel.value = chars.includes(ui.style) ? ui.style : "";
+      characters.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    styleSel.value = characters.includes(ui.style) ? ui.style : "";
+    toneSel.innerHTML = `<option value="">🎨 Any tone</option>` +
+      tones.map(t => `<option value="${esc(t.name)}" title="${esc(t.desc)}">${esc(t.name)}</option>`).join("");
+    toneSel.value = tones.some(t => t.name === ui.tone) ? ui.tone : "";
   }
 
   function renderCtx() {
@@ -156,6 +168,8 @@
       draft: mode === "improve" ? draft : "",
       extra: extra.value.trim(),
       style: styleSel.value,
+      tone: toneSel.value,
+      words: Math.max(0, parseInt(wordsInp.value) || 0),
       useContext: ui.useContext,
       chatTitle: ui.useContext ? getChatTitle() : "",
       history: ui.useContext ? getHistory(contextMessages) : [],
@@ -174,7 +188,7 @@
     );
   }
 
-  chrome.storage.onChanged.addListener(ch => { if (ch.characters && styleSel) loadCharacters(); });
+  chrome.storage.onChanged.addListener(ch => { if ((ch.characters || ch.tones) && styleSel) loadLists(); });
   setInterval(position, 300);
   window.addEventListener("resize", position);
   window.addEventListener("hashchange", hideResults);

@@ -11,6 +11,12 @@ async function getSettings() {
   return tgaiMerge(await chrome.storage.local.get(null));
 }
 
+function toneLine(cfg, tone) {
+  if (!tone) return "";
+  const t = tgaiParseTones(cfg.tones).find(x => x.name === tone);
+  return `TONE: ${tone}${t?.desc ? ` — ${t.desc}` : ""}. Make this tone unmistakable in every variant.`;
+}
+
 function buildMessages(cfg, req) {
   const lang = cfg.language === "auto"
     ? (req.useContext
@@ -24,6 +30,10 @@ function buildMessages(cfg, req) {
     lang,
     req.style
       ? `VOICE: write in the recognizable manner of ${req.style} — their typical vocabulary, rhythm, attitude, worldview and signature turns of phrase. Make the style clearly noticeable. Do not mention or sign as ${req.style}.`
+      : "",
+    toneLine(cfg, req.tone),
+    req.words > 0
+      ? `LENGTH: each variant must contain ${req.words} words (allowed deviation ±${Math.max(1, Math.round(req.words * 0.1))}). Count the words before answering. This overrides any length preference above.`
       : "",
     "Sound like a real person texting: natural, no clichés, no hashtags, no quotes around the message.",
     "If the user gives an EXTRA INSTRUCTION, it has the highest priority: follow it exactly, even if it conflicts with the default task wording.",
@@ -78,8 +88,11 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       .catch(e => sendResponse({ ok: false, error: e.message }));
     return true;
   }
-  if (msg.type === "tgai-characters") {
-    getSettings().then(cfg => sendResponse(cfg.characters.split("\n").map(s => s.trim()).filter(Boolean)));
+  if (msg.type === "tgai-lists") {
+    getSettings().then(cfg => sendResponse({
+      characters: cfg.characters.split("\n").map(s => s.trim()).filter(Boolean),
+      tones: tgaiParseTones(cfg.tones)
+    }));
     return true;
   }
   if (msg.type === "tgai-options") chrome.runtime.openOptionsPage();

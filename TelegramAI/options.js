@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const FIELDS = ["apiKey", "model", "language", "variants", "contextMessages", "persona", "characters"];
+const FIELDS = ["apiKey", "model", "language", "variants", "contextMessages", "persona", "characters", "tones"];
 const MODES = ["hello", "ask", "invite", "improve"];
 const FALLBACK_MODELS = ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-5.5", "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"];
 const EXCLUDE = /audio|realtime|tts|transcribe|whisper|image|search|embedding|instruct|moderation|codex|dall-e|sora|computer-use|deep-research/;

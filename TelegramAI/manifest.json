@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Telegram AI Messages",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Generate hello / ask / invite messages and improve your draft in Telegram Web with OpenAI.",
   "permissions": ["storage"],
   "host_permissions": ["https://api.openai.com/*"],
