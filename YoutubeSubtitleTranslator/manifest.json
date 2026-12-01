@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Subtitle Word Translator (EN → RU)",
+  "version": "2.0.0",
+  "description": "On request, translates the visible YouTube subtitles word by word (\"english - русский\"), with idioms and phrasal verbs.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["phrases.js", "function-words.js", "phrase-matcher.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "translate-subtitles": {
+      "suggested_key": { "default": "Alt+T" },
+      "description": "Translate the subtitles on screen (press again to close)"
+    }
+  },
+  "action": {
+    "default_title": "Subtitle word translator",
+    "default_popup": "popup.html"
+  }
+}
