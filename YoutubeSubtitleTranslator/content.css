@@ -90,6 +90,56 @@
   color: #ccc;
 }
 
+#yt-word-translator-panel .ywt-clickable {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 4px;
+  margin: 0 -4px;
+}
+#yt-word-translator-panel .ywt-clickable:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+#yt-word-translator-panel .ywt-saving {
+  opacity: 0.5;
+}
+#yt-word-translator-panel .ywt-saved::after {
+  content: " ✓";
+  color: #69f0ae;
+  font-weight: 700;
+}
+#yt-word-translator-panel .ywt-type {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgba(255, 171, 64, 0.2);
+  color: #ffcc80;
+  font-size: 11px;
+  vertical-align: 1px;
+}
+#yt-word-translator-panel .ywt-error {
+  margin-bottom: 6px;
+  color: #ff8a80;
+  font-size: 13px;
+}
+#yt-word-translator-panel .ywt-footer {
+  margin-top: 8px;
+  color: #777;
+  font-size: 11px;
+}
+#yt-word-translator-panel .ywt-toast {
+  position: sticky;
+  bottom: 0;
+  margin-top: 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #1b5e20;
+  color: #fff;
+  font-size: 13px;
+}
+#yt-word-translator-panel .ywt-toast-error {
+  background: #b71c1c;
+}
+
 .ytp-fullscreen #yt-word-translator-panel {
   font-size: 20px;
 }

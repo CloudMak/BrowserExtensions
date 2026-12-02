@@ -192,6 +192,8 @@
     return parts.some((w) => /(ть|ти|чь)(ся|сь)?$/.test(w));
   }
 
+  self.YWT_IRREGULAR = IRREGULAR;
+  self.YWT_lemmas = lemmas;
   self.YWT_tokenize = tokenize;
   self.YWT_findPhrases = findPhrases;
   self.YWT_ARTICLES = ARTICLES;

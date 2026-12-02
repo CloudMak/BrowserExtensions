@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Subtitle Word Translator — Settings</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #222; }
+      h1 { font-size: 20px; }
+      h2 { font-size: 16px; margin-top: 28px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+      label { display: block; margin: 10px 0 4px; font-weight: 600; }
+      input[type="text"], input[type="password"] { width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit; }
+      select { flex: 1; padding: 6px 8px; font: inherit; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .row button { margin: 0; }
+      button { margin-top: 10px; margin-right: 8px; padding: 5px 12px; font: inherit; cursor: pointer; }
+      .hint { color: #666; font-size: 13px; }
+      .status { margin-left: 4px; font-size: 13px; }
+      .ok { color: #1b7d2b; }
+      .err { color: #c62828; }
+      ol li { margin-bottom: 6px; }
+      pre { background: #f5f5f5; padding: 10px; overflow-x: auto; font-size: 12px; border-radius: 6px; }
+      code { background: #f0f0f0; padding: 0 3px; border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <h1>Subtitle Word Translator — Settings</h1>
+
+    <h2>ChatGPT</h2>
+    <p class="hint">
+      Used when the engine is set to ChatGPT in the extension's toolbar window. ChatGPT translates in context and picks
+      out phrasal verbs, idioms and phrasal adjectives. Uses your own OpenAI API key (paid per use, roughly a fraction of
+      a cent per request with a mini model). Get a key at <code>platform.openai.com/api-keys</code>.
+    </p>
+    <label for="openaiKey">OpenAI API key</label>
+    <input type="password" id="openaiKey" placeholder="sk-..." autocomplete="off" />
+    <label for="openaiModel">Model</label>
+    <div class="row">
+      <select id="openaiModel"></select>
+      <button id="refreshModels" type="button">Refresh list</button>
+    </div>
+    <div class="hint" id="modelHint">
+      Models your API key can use (loaded from OpenAI). "mini" models are cheaper; bigger ones catch idioms better.
+    </div>
+    <button id="saveGpt">Save</button><button id="testGpt">Test</button><span id="gptStatus" class="status"></span>
+
+    <h2>Google Sheet</h2>
+    <p class="hint">Click any word or phrase in the translation panel to add it to your spreadsheet as a row:
+      English | Russian | Type | Example (the word with its related words) | Context (the whole subtitle line) |
+      Context (RU) (its translation).</p>
+    <ol>
+      <li>Create (or open) a Google Sheet.</li>
+      <li>In it, open <b>Extensions → Apps Script</b>, delete what is there and paste the code below. Save.</li>
+      <li>Click <b>Deploy → New deployment</b>, gear icon → <b>Web app</b>.
+        Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Click <b>Deploy</b> and allow access.</li>
+      <li>Copy the <b>Web app URL</b> (ends with <code>/exec</code>) and paste it here.</li>
+    </ol>
+    <p class="hint">Keep the URL private: anyone who has it can add rows to that sheet (but cannot read it).</p>
+    <pre id="script">Loading…</pre>
+    <button id="copyScript">Copy code</button>
+    <label for="sheetUrl">Web app URL</label>
+    <input type="text" id="sheetUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+    <button id="saveSheet">Save</button><button id="testSheet">Add test row</button><span id="sheetStatus" class="status"></span>
+
+    <script src="models.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

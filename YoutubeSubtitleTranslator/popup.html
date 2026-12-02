@@ -3,20 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <style>
-      body { font: 14px/1.4 system-ui, sans-serif; width: 270px; margin: 12px; }
+      body { font: 14px/1.4 system-ui, sans-serif; width: 280px; margin: 12px; }
       label { display: flex; gap: 8px; align-items: center; cursor: pointer; margin-bottom: 6px; }
+      .engine { margin-bottom: 10px; }
+      .engine b { display: block; margin-bottom: 4px; }
       p { color: #555; margin: 10px 0 6px; font-size: 12px; }
-      button { font-size: 12px; cursor: pointer; }
+      button { font-size: 12px; cursor: pointer; margin: 4px 4px 0 0; }
+      #warn { color: #c62828; font-size: 12px; }
+      #openaiModel { width: calc(100% - 24px); margin: 0 0 6px 24px; font-size: 12px; padding: 2px; }
     </style>
   </head>
   <body>
+    <div class="engine">
+      <b>Translate with</b>
+      <label><input type="radio" name="engine" value="google" /> Google Translate (free)</label>
+      <label><input type="radio" name="engine" value="chatgpt" /> ChatGPT (your API key)</label>
+      <select id="openaiModel" title="ChatGPT model"></select>
+      <div id="warn"></div>
+    </div>
     <label><input type="checkbox" id="pauseOnTranslate" /> Pause video while translating</label>
     <label><input type="checkbox" id="showLine" /> Also translate the whole line</label>
     <p>
-      Nothing is translated until you ask. Turn on subtitles (CC), then press <b id="shortcut">Alt+T</b>
-      or the translate button in the player. Press again, Esc, or resume the video to close.
+      Turn on subtitles (CC), then press <b id="shortcut">Alt+T</b> or the translate button in the player.
+      Click any word in the panel to save it to your Google Sheet.
     </p>
-    <button id="shortcuts">Change keyboard shortcut</button>
+    <button id="settings">Settings (ChatGPT, Google Sheet)</button>
+    <button id="shortcuts">Change shortcut</button>
+    <script src="models.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

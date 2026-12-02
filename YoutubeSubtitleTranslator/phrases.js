@@ -381,6 +381,40 @@ when pigs fly|когда рак на горе свистнет
 would rather|предпочёл бы
 wrap one's head around|осмыслить, уложить в голове
 you know|ну, знаешь (вводное)
+smoking gun|неопровержимая улика, прямое доказательство
+red herring|ложный след, отвлекающий манёвр
+ballpark figure|приблизительная цифра
+rule of thumb|эмпирическое правило, общее правило
+tip of the iceberg|верхушка айсберга
+game changer|то, что меняет правила игры
+wake-up call|тревожный звонок
+comfort zone|зона комфорта
+low-hanging fruit|лёгкая добыча, то, что проще всего сделать
+double-edged sword|палка о двух концах
+dark horse|тёмная лошадка
+grey area|серая зона, неоднозначная ситуация
+gray area|серая зона, неоднозначная ситуация
+wild goose chase|бессмысленная погоня, напрасные поиски
+hot potato|острый вопрос, щекотливая тема
+cold turkey|резко бросить (привычку)
+white lie|ложь во спасение
+rat race|бешеная гонка, крысиные бега
+food for thought|пища для размышлений
+the big picture|общая картина
+in the dark|в неведении
+on the ball|сообразительный, в курсе дела
+over the moon|на седьмом небе от счастья
+the real deal|настоящее, стоящее
+a far cry from|совсем не то, далеко от
+long shot|маловероятное дело, слабый шанс
+the last resort|крайняя мера
+from scratch|с нуля
+up and running|запущен и работает
+behind the scenes|за кулисами
+bottom line|суть, итог
+in the wake of|вслед за, в результате
+pros and cons|за и против
+trial and error|метод проб и ошибок
 `
   .trim()
   .split("\n")
